@@ -4,22 +4,15 @@
 
 # Docker Containerisation — Cloud Engineering Assignment
 
-**ACCA7027 | Cloud Engineering Principles and Practice**  
-University of Wales Trinity Saint David  
+Building, running, persisting, networking and publishing an NGINX container that serves a custom dashboard.
 
 ---
 
-## Student Details
-
-| Field | Details |
+| | |
 |---|---|
-| Name | Rajul Gupta |
-| Student ID | 2523934 |
-| Email | 2523934@student.uwtsd.ac.uk |
-| Module | ACCA7027 |
-| Lecturer | Renuga Jayakumar |
-| Verifier | Nathan Morgan |
-| Submission | 28th April 2026 |
+| **Module** | ACCA7027 Cloud Engineering Principles and Practice (MSc, UWTSD London) |
+| **Submitted** | April 2026 |
+| **Docker Hub** | [rajul971/my-web-app](https://hub.docker.com/r/rajul971/my-web-app) |
 
 ---
 
@@ -104,9 +97,20 @@ docker push rajul971/my-web-app:v1
 
 ---
 
+## Security considerations
+
+Things I would change before running this in production:
+
+- **Pin the base image** (`nginx:1.27-alpine` or a digest) instead of `nginx:latest`, so builds are reproducible and smaller.
+- **Run as non-root** with the `nginxinc/nginx-unprivileged` image, listening on 8080.
+- **Scan the image** with `docker scout cves` or Trivy before pushing.
+- **Add a `HEALTHCHECK`** and read-only root filesystem (`--read-only` with a tmpfs for cache).
+
+---
+
 ## Links
 
-DockerHub repository: https://hub.docker.com/repositories/rajul971
+Docker Hub: https://hub.docker.com/u/rajul971
 
 GitHub repository: https://github.com/rajul97/my-docker-project
 
@@ -122,7 +126,6 @@ GitHub repository: https://github.com/rajul97/my-docker-project
 
 [4] Turnbull, J. (2014). The Docker Book: Containerization is the New Virtualization. James Turnbull.
 
+---
 
-
-
-
+**[Rajul Gupta](https://github.com/rajul97)** · MSc Cybersecurity, UWTSD London
