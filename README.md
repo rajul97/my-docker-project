@@ -2,7 +2,7 @@
 ![NGINX](https://img.shields.io/badge/NGINX-009639?style=for-the-badge&logo=nginx&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
 
-# Docker Containerisation — Cloud Engineering Assignment
+# Docker containerisation: cloud engineering assignment
 
 Building, running, persisting, networking and publishing an NGINX container that serves a custom dashboard.
 
@@ -10,13 +10,13 @@ Building, running, persisting, networking and publishing an NGINX container that
 
 | | |
 |---|---|
-| **Module** | ACCA7027 Cloud Engineering Principles and Practice (MSc, UWTSD London) |
-| **Submitted** | April 2026 |
-| **Docker Hub** | [rajul971/my-web-app](https://hub.docker.com/r/rajul971/my-web-app) |
+| Module | ACCA7027 Cloud Engineering Principles and Practice (MSc, UWTSD London) |
+| Submitted | April 2026 |
+| Docker Hub | [rajul971/my-web-app](https://hub.docker.com/r/rajul971/my-web-app) |
 
 ---
 
-## About This Project
+## About this project
 
 This repository contains the practical work for the Docker and containerisation section of the ACCA7027 module. The project demonstrates how containerisation works in a cloud environment using Docker, NGINX, and a custom HTML dashboard served through a container.
 
@@ -62,9 +62,9 @@ Open your browser and go to http://localhost:8080
 
 ---
 
-## Docker Commands Covered
+## Docker commands covered
 
-**Building and running:**
+Building and running:
 ```bash
 docker build -t my-web-app:v1 .
 docker run -d -p 8080:80 --name my-website my-web-app:v1
@@ -72,7 +72,7 @@ docker images
 docker ps
 ```
 
-**Volumes — persistent storage:**
+Volumes for persistent storage:
 ```bash
 docker volume create my-data-volume
 docker volume ls
@@ -80,7 +80,7 @@ docker volume inspect my-data-volume
 docker run -d -p 8081:80 --name my-website-volume -v my-data-volume:/usr/share/nginx/html my-web-app:v1
 ```
 
-**Networks — container communication:**
+Networks for container communication:
 ```bash
 docker network create my-network
 docker network ls
@@ -88,7 +88,7 @@ docker network inspect my-network
 docker run -d -p 8082:80 --name my-networked-site --network my-network my-web-app:v1
 ```
 
-**Publishing to DockerHub:**
+Publishing to DockerHub:
 ```bash
 docker login
 docker tag my-web-app:v1 rajul971/my-web-app:v1
@@ -101,10 +101,10 @@ docker push rajul971/my-web-app:v1
 
 Things I would change before running this in production:
 
-- **Pin the base image** (`nginx:1.27-alpine` or a digest) instead of `nginx:latest`, so builds are reproducible and smaller.
-- **Run as non-root** with the `nginxinc/nginx-unprivileged` image, listening on 8080.
-- **Scan the image** with `docker scout cves` or Trivy before pushing.
-- **Add a `HEALTHCHECK`** and read-only root filesystem (`--read-only` with a tmpfs for cache).
+- Pin the base image (`nginx:1.27-alpine` or a digest) instead of `nginx:latest`, so builds are reproducible and smaller.
+- Run as non-root with the `nginxinc/nginx-unprivileged` image, listening on 8080.
+- Scan the image with `docker scout cves` or Trivy before pushing.
+- Add a `HEALTHCHECK` and read-only root filesystem (`--read-only` with a tmpfs for cache).
 
 ---
 
@@ -128,4 +128,4 @@ GitHub repository: https://github.com/rajul97/my-docker-project
 
 ---
 
-**[Rajul Gupta](https://github.com/rajul97)** · MSc Cybersecurity, UWTSD London
+[Rajul Gupta](https://github.com/rajul97) · MSc Cybersecurity, UWTSD London
